@@ -1,10 +1,10 @@
 ---
-title: "Design and development of the ebverse, Phase I"
+title: Design and development of the "ebverse" (Phase I)
 author: Peter Carbonetto
 output: workflowr::wflow_html
 ---
 
-*Add text here.*
+ADD TEXT HERE.
 
 ```{r knitr-opts, include=FALSE}
 knitr::opts_chunk$set(comment = "#",collapse = TRUE,results = "hold",
