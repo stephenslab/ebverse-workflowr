@@ -58,18 +58,19 @@ phases of development, it is helpful to consider both the
 
 ### ggplot2 and the "tidyverse"
 
-[ggplot2][ggplot2], and more generally the [tidyverse](), is a major
-source of inspiration for me when thinking about software
-design. Although ggplot2 and the tidyverse have much different aims
-than the ebverse, some of the design principles are quite relevant to
-ebverse. (And as you probably already have noticed, inspired the
-"ebverse" name.)
+[ggplot2][ggplot2] — and more generally the
+[tidyverse][tidyverse-paper], which grew out of ggplot2 — is a major
+source of inspiration for me when thinking about R package design (see
+[here](https://design.tidyverse.org/unifying.html), too). Although
+ggplot2 and the tidyverse of course have much different aims than the
+ebverse, some of the design principles I believe are quite relevant to
+ebverse. (And as you probably already have figured out, inspired the
+package name.)
 
-https://doi.org/10.1111/anzs.70045
-
-https://design.tidyverse.org/unifying.html
-
-Feature bloat: https://doi.org/10.1145/503376.503406
+Also, there is an old idea from software engineering and
+human-computer interaction (HCI) called
+[feature bloat](https://doi.org/10.1145/503376.503406) that
+is just as relevant today as it was then.
 
 A brief introduction to the ebverse: SuSiE case study
 -----------------------------------------------------
@@ -145,3 +146,4 @@ plot(y_scaled,yp,pch = 20)
 [susie-latest]: https://stephenslab.github.io/susieR/reference/susie.html
 [susie-rss-latest]: https://stephenslab.github.io/susieR/reference/susie_rss.html
 [ggplot2]: https://ggplot2.tidyverse.org
+[tidyverse-paper]: https://doi.org/10.1111/anzs.70045
