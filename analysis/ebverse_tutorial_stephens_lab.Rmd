@@ -16,8 +16,8 @@ knitr::opts_chunk$set(comment = "#",collapse = TRUE,results = "hold",
 Install ebverse
 ---------------
 
-Start by nstalling the latest version of glmnet from CRAN, and the
-latest versions of susieR and ebverse from GitHub:
+Start by installing the latest version of glmnet from CRAN, as well as
+the latest versions of susieR and ebverse from GitHub:
 
 ```{r install-ebverse, eval=FALSE}
 install.packages("glmnet")
@@ -39,12 +39,13 @@ thinking, but also guide my thinking in what *not* to do.
 ### lm, glm and glmnet
 
 [lm][lm], [glm][glm] and [glmnet][glmnet] are among the most widely
-used interfaces in R for performing linear regression analyses (last I
-checked, glmnet had been downloaded over
-[12 million times!][cranlogs-glmnet]). So it is important to be
+used interfaces in R for performing linear regression analyses. (Last
+I checked, glmnet had been downloaded over
+[12 million times!][cranlogs-glmnet].) So it is important to be
 familiar with their interfaces, and learn from what they do well.
-Additionally, following some of their conventions might make the ebverse
-more accessible to analysts who have already used lm, glm or glmnet.
+Additionally, following some of their conventions might make the
+ebverse more accessible to the (many) users who have already used lm,
+glm or glmnet.
 
 ### susieR
 
@@ -61,25 +62,24 @@ phases of development, it is helpful to consider both the
 [ggplot2][ggplot2] — and more generally the
 [tidyverse][tidyverse-paper], which grew out of ggplot2 — is a major
 source of inspiration for me when thinking about R package design (see
-[here](https://design.tidyverse.org/unifying.html), too). Although
+also [this](https://design.tidyverse.org/unifying.html)). Although
 ggplot2 and the tidyverse of course have much different aims than the
-ebverse, some of the design principles I believe are quite relevant to
-ebverse. (And as you probably already have figured out, inspired the
+ebverse, some of the design principles I believe are quite relevant.
+(And as you probably already have figured out, tidyverse inspired the
 package name.)
 
-Also, there is an old idea from software engineering and
+Also, I'm mindful of an old idea from software engineering and
 human-computer interaction (HCI) called
-[feature bloat](https://doi.org/10.1145/503376.503406) that
-is just as relevant today as it was then.
+["feature bloat"](https://doi.org/10.1145/503376.503406). It is just
+as relevant today as it was then.
 
 A brief introduction to the ebverse: SuSiE case study
 -----------------------------------------------------
 
 Here the aim is to develop some intuition by comparing the ebverse
 interface for SuSiE to two other interfaces for sparse linear
-regression, glmnet and the old susieR interface. Then building on
-this intuition we will contemplate what are the broader underlying
-design principles.
+regression, glmnet and the old susieR interface. Then building on this
+intuition we will contemplate what are the broader design principles.
 
 Add text here.
 
@@ -110,7 +110,6 @@ plot(y,yp,xlab = "true",ylab = "estimated",pch = 20)
 
 Add text here.
 
-
 ```{r, fig.height=3, fig.width=3}
 b <- coef(fit_glmnet,s = 0.01)
 b <- b[-1]
@@ -127,6 +126,11 @@ dat <- prepare_mlm_full_data(X,y,standardize = FALSE)
 fit_susie_eb <- init_susie_model(colnames(X),L = 3,
 			                     control = list(maxiter = 10,paramtol = 1e-8))
 fit_susie_eb <- fit_susie_model(fit_susie_eb,dat)
+```
+
+TO DO: Hide this part about predicting Y.
+
+```
 b <- summary(fit_susie_eb)$posterior$mean
 X_scaled <- scale(X,center = TRUE,scale = FALSE)
 y_scaled <- drop(scale(y,center = TRUE,scale = FALSE))
