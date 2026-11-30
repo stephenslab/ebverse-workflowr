@@ -7,4 +7,3 @@ output: workflowr::wflow_html
 + [Design & development of the "ebverse"](ebverse_tutorial_stephens_lab.html)
 
 + [Tests of the ebverse "susie" interface](susie_demo.html)
-

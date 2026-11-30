@@ -1,5 +1,5 @@
 ---
-title: "Design and implementation of SuSiE in the ebverse"
+title: Tests of the ebverse "susie" interface
 author: Peter Carbonetto
 output: workflowr::wflow_html
 ---
@@ -146,7 +146,7 @@ Fit a SuSiE model using the new interface. Also test refitting:
 ```{r susie-ebverse}
 dat <- prepare_mlm_full_data(X,y)
 fit_susie_eb <- init_susie_model(colnames(X),L = 2,
- 						         control = list(maxiter = 4,paramtol = 1e-8))
+			                     control = list(maxiter = 4,paramtol = 1e-8))
 fit_susie_eb <- fit_susie_model(fit_susie_eb,dat,return_data = TRUE)
 fit_susie_eb <- fit_susie_model(fit_susie_eb,dat,return_data = TRUE)
 ```

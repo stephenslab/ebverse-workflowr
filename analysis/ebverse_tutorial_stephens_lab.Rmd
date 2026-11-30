@@ -36,7 +36,7 @@ Gathering ideas from other R packages
 There are a few existing R interfaces that have both inspired my
 thinking, but also guide my thinking in what *not* to do.
 
-### 1. lm, glm and glmnet
+### lm, glm and glmnet
 
 [lm][lm], [glm][glm] and [glmnet][glmnet] are among the most widely
 used interfaces in R for performing linear regression analyses (last I
@@ -46,7 +46,7 @@ familiar with their interfaces, and learn from what they do well.
 Additionally, following some of their conventions might make the ebverse
 more accessible to analysts who have already used lm, glm or glmnet.
 
-### 2. susieR
+### susieR
 
 The first ebverse case study is focussed on sparse multiple linear
 regression using [SuSiE][susie] and [SuSiE-RSS][susie_rss], and so it
@@ -56,23 +56,71 @@ phases of development, it is helpful to consider both the
 [old][susie-0.12.10] [interface][susie-rss-0.12.10] and the
 [latest][susie-latest] [interface][susie-rss-latest].
 
-### 3. ggplot2 and the "tidyverse"
+### ggplot2 and the "tidyverse"
 
 [ggplot2][ggplot2] is different than these other R packages, of course, 
 
 Add text here.
 
-A brief introduction to the ebverse
------------------------------------
+A brief introduction to the ebverse: SuSiE case study
+-----------------------------------------------------
 
-First let's get a bit of hands-on exposure to the susie interface in
-the ebverse before we contemplate more broadly what are the key design
-principles.
+Here the aim is to develop some intuition by comparing the ebverse
+interface for SuSiE to two other interfaces for sparse linear
+regression, glmnet and the old susieR interface. Then building on
+this intuition we will contemplate what are the broader underlying
+design principles.
 
-First load ebverse:
+Add text here.
 
-```{r load-pkgs}
-library(ebverse)
+```{r load-data}
+load(file.path(system.file(package="ebverse"),"datasets/jsm_data.RData"))
+n <- nrow(X)
+J <- ncol(X)
+rownames(X) <- paste0("s",1:n)
+colnames(X) <- paste0("rs",1:J)
+names(y) <- paste0("s",1:n)
+dim(X)
+```
+
+### glmnet
+
+```{r glmnet, fig.height=3, fig.width=3}
+library(glmnet)
+fit_glmnet <- glmnet(X,y,standardize = FALSE,maxiter = 100,alpha = 0.95)
+plot(fit_glmnet)
+```
+
+Add text here.
+
+```{r, fig.height=3, fig.width=3}
+yp <- drop(predict(fit_glmnet,X,s = 0.01))
+plot(y,yp,xlab = "true",ylab = "estimated",pch = 20)
+```
+
+Add text here.
+
+
+```{r, fig.height=3, fig.width=3}
+b <- coef(fit_glmnet,s = 0.01)
+b <- b[-1]
+plot(1:J,b,pch = 20,xlab = "SNP",ylab = "coef")
+j <- which(b_true != 0)
+points(j,b[j],pch = 1,col = "red")
+```
+
+Note that "L" is misspecified here:
+
+```{r}
+dat <- prepare_mlm_full_data(X,y,standardize = FALSE)
+fit_susie_eb <- init_susie_model(colnames(X),L = 3,
+			                     control = list(maxiter = 10,paramtol = 1e-8))
+fit_susie_eb <- fit_susie_model(fit_susie_eb,dat)
+b <- summary(fit_susie_eb)$posterior$mean
+X_scaled <- scale(X,center = TRUE,scale = FALSE)
+y_scaled <- drop(scale(y,center = TRUE,scale = FALSE))
+yp <- drop(X_scaled %*% b)
+plot(y_scaled,yp,pch = 20)
 ```
 
 [ebverse]: https://github.com/stephenslab/ebverse/
