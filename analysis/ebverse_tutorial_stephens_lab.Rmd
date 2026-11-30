@@ -30,6 +30,14 @@ install_github("stephenslab/ebverse",upgrade = "never")
 (I usually add the `upgrade = "never"` option to automatically skip
 the question about updating existing R packages.)
 
+These are the versions of the R packages I used:
+
+```{r package-versions}
+packageVersion("glmnet")
+packageVersion("susieR")
+packageVersion("ebverse")
+```
+
 Gathering ideas from other R packages
 -------------------------------------
 
@@ -81,10 +89,13 @@ interface for SuSiE to two other interfaces for sparse linear
 regression, glmnet and the old susieR interface. Then building on this
 intuition we will contemplate what are the broader design principles.
 
-Add text here.
+As a running example we will use a genetic data set containing
+genotypes of 574 individuals at 750 genetic variants (SNPs), and a
+simulated quantitative trait:
 
 ```{r load-data}
-load(file.path(system.file(package="ebverse"),"datasets/jsm_data.RData"))
+load(file.path(system.file(package = "ebverse"),
+               "datasets/jsm_data.RData"))
 n <- nrow(X)
 J <- ncol(X)
 rownames(X) <- paste0("s",1:n)
@@ -93,35 +104,181 @@ names(y) <- paste0("s",1:n)
 dim(X)
 ```
 
+The truth is sparse: only 2 of the 740 SNPs affects the trait.
+
+```{r causal-snps}
+sum(b_true != 0)
+```
+
+Compute the single-SNP summary statistics and the LD matrix, ${\bf
+R}$, which will be useful to illustrate the summary-statistics version
+of SuSiE ("SuSiE-RSS"):
+
+```{r summary-stats}
+ss <- data.frame(bhat = rep(0,J),
+                 shat = rep(0,J),
+				 row.names = colnames(X))
+for (j in 1:J) {
+  x <- X[,j]
+  res <- summary(lm(y ~ x))$coefficients
+  ss[j,"bhat"] <- res["x","Estimate"]
+  ss[j,"shat"] <- res["x","Std. Error"]
+}
+R <- cor(X)
+```
+
 ### glmnet
 
-```{r glmnet, fig.height=3, fig.width=3}
+Here is what a simple glmnet analysis of these data might look like.
+
+```{r glmnet}
 library(glmnet)
 fit_glmnet <- glmnet(X,y,standardize = FALSE,maxiter = 100,alpha = 0.95)
+```
+
+The main glmnet plot shows the coefficient estimates vs. $\lambda$:
+
+```{r glmnet-plot, fig.height=3, fig.width=3}
+par(mar = c(4,4,3,1))
 plot(fit_glmnet)
 ```
 
-Add text here.
-
-```{r, fig.height=3, fig.width=3}
+```{r glmnet-predict, echo=FALSE, results="hide", fig.show="hide"}
 yp <- drop(predict(fit_glmnet,X,s = 0.01))
 plot(y,yp,xlab = "true",ylab = "estimated",pch = 20)
+abline(a = 0,b = 1,lty = "dotted",col = "magenta")
+cor(y,yp)
 ```
 
-Add text here.
+While glmnet doesn't exactly do the sort of variable selection
+("fine-mapping") we would hope for, it is helpful at least that
+the SNPs with the largest coefficients are the true causal SNPs:
 
 ```{r, fig.height=3, fig.width=3}
+par(mar = c(4,4,3,1))
 b <- coef(fit_glmnet,s = 0.01)
 b <- b[-1]
-plot(1:J,b,pch = 20,xlab = "SNP",ylab = "coef")
+plot(1:J,b,pch = 20,xlab = "SNP",ylab = "coef.")
 j <- which(b_true != 0)
 points(j,b[j],pch = 1,cex = 1.5,col = "red")
 ```
 
-Notice that $L$ is misspecified here:
+One limitation of glmnet is that one typically has to run
+cross-validation to choose the penalty parameter(s). (Here we
+arbitrarily examined the estimates from the model fit with $\lambda
+= 0.01, \alpha = 0.95$.)
+
+```{r glmnet-args}
+show_args <- function (f)
+  cat(names(formals(f)),sep = "\n")
+show_args(glmnet)
+```
+
+### susieR
+
+Add text here.
+
+```{r susie}
+library(susieR)
+fit_susie <- susie(X,y,L = 3,standardize = FALSE,
+                   estimate_residual_variance = TRUE,
+			       estimate_prior_variance = TRUE,
+                   max_iter = 100,verbose = TRUE)
+```
+
+Notice that $L$ is misspecified here.
+
+```{r susie-vs-glmnet, fig.height=3, fig.width=2.75}
+par(mar = c(4,4,3,1))
+b_glmnet <- coef(fit_glmnet,s = 0.01)
+b_susie <- coef(fit_susie)
+plot(b_glmnet[-1],b_susie[-1],pch = 20,xlab = "glmnet",ylab = "susieR",
+     xlim = c(-0.9,0.5),ylim = c(-0.9,0.5))
+abline(a = 0,b = 1,lty = "dotted",col = "magenta")
+```
+
+Add text here.
+
+```{r susie-plot, fig.height=2.5, fig.width=3.5}
+par(mar = c(4,4,3,1))
+susie_plot(fit_susie,y = "PIP",b = (b_true != 0))
+```
+
+Add text here.
+
+```{r}
+fit_susie$sets$cs
+```
+
+Add text here.
+
+```{r susie-args}
+show_args(susie)
+```
+
+Add text here.
+
+```{r susie-out}
+names(fit_susie)
+```
+
+Add text here.
+
+```{r susie-rss}
+fit_susie_rss <- susieR::susie_rss(bhat = ss$bhat,shat = ss$shat,
+                                   R = R,n = n,var_y = var(y),L = 3,
+								   estimate_residual_variance = TRUE,
+								   estimate_prior_variance = TRUE,
+								   max_iter = 100,verbose = TRUE)
+```
+
+Add text here.
 
 ```{r, fig.height=3, fig.width=3}
+par(mar = c(4,4,3,1))
+b_susie <- coef(fit_susie)
+b_susie_rss <- coef(fit_susie_rss)
+plot(b_susie[-1],b_susie_rss[-1],pch = 20)
+abline(a = 0,b = 1,lty = "dotted",col = "magenta")
+```
+
+Add text here.
+
+```{r}
+fit_susie_rss$sets$cs
+```
+
+### ebverse
+
+```{r}
 library(ebverse)
+```
+
+Main susie interface is
+[here](https://stephenslab.github.io/ebverse/reference/susie.html).
+
+```{r}
+show_args(init_susie_model)
+```
+
+```{r}
+show_args(fit_susie_model)
+```
+
+Main steps:
+
+1. Prepare the data set
+
+2. Initialize single effect regression(s).
+
+3. Initialize SuSiE model.
+
+4. Fit SuSiE model to prepared data set.
+
+5. "Summarize" SuSiE fit, *i.e.*, extract key posterior quantities
+   (PIPs, credible sets, etc).
+
+```{r, fig.height=3, fig.width=3, eval=FALSE}
 dat <- prepare_mlm_full_data(X,y,standardize = FALSE)
 fit_susie_eb <- init_susie_model(colnames(X),L = 3,
 			                     control = list(maxiter = 10,paramtol = 1e-8))
@@ -130,7 +287,7 @@ fit_susie_eb <- fit_susie_model(fit_susie_eb,dat)
 
 TO DO: Hide this part about predicting Y.
 
-```
+```{r, eval=FALSE}
 b <- summary(fit_susie_eb)$posterior$mean
 X_scaled <- scale(X,center = TRUE,scale = FALSE)
 y_scaled <- drop(scale(y,center = TRUE,scale = FALSE))
