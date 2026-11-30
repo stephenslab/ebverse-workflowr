@@ -16,12 +16,14 @@ knitr::opts_chunk$set(comment = "#",collapse = TRUE,results = "hold",
 Install ebverse
 ---------------
 
-If you haven't already, install the latest version of ebverse from
-GitHub:
+Start by nstalling the latest version of glmnet from CRAN, and the
+latest versions of susieR and ebverse from GitHub:
 
 ```{r install-ebverse, eval=FALSE}
+install.packages("glmnet")
 install.packages("remotes")
 library(remotes)
+install_github("stephenslab/susieR",upgrade = "never")
 install_github("stephenslab/ebverse",upgrade = "never")
 ```
 
@@ -39,20 +41,20 @@ thinking, but also guide my thinking in what *not* to do.
 [lm][lm], [glm][glm] and [glmnet][glmnet] are among the most widely
 used interfaces in R for performing linear regression analyses (last I
 checked, glmnet had been downloaded over
-[10 million times][cranlogs-glmnet]!) So it is important to be
+[12 million times!][cranlogs-glmnet]). So it is important to be
 familiar with their interfaces, and learn from what they do well.
-Additionally, following some of their conventions might make ebverse
+Additionally, following some of their conventions might make the ebverse
 more accessible to analysts who have already used lm, glm or glmnet.
 
 ### 2. susieR
 
 The first ebverse case study is focussed on sparse multiple linear
-regression using SuSiE and SuSiE-RSS, and so it is also important to
-be familiar with susieR, what it does well, and what could be improved
-on. Since susieR has been through several phases of development, it is
-helpful to consider both the [old][susie-0.12.10]
-[interface][susie-rss-0.12.10] and the [latest][susie-latest]
-[interface][susie-rss-latest].
+regression using [SuSiE][susie] and [SuSiE-RSS][susie_rss], and so it
+is also important to be familiar with susieR, what it does well, and
+what could be improved on. Since susieR has been through several
+phases of development, it is helpful to consider both the
+[old][susie-0.12.10] [interface][susie-rss-0.12.10] and the
+[latest][susie-latest] [interface][susie-rss-latest].
 
 ### 3. ggplot2 and the "tidyverse"
 
@@ -62,6 +64,10 @@ Add text here.
 
 A brief introduction to the ebverse
 -----------------------------------
+
+First let's get a bit of hands-on exposure to the susie interface in
+the ebverse before we contemplate more broadly what are the key design
+principles.
 
 First load ebverse:
 
@@ -74,6 +80,8 @@ library(ebverse)
 [lm]: https://cran.r-project.org/doc/manuals/r-release/packages/stats/refman/stats.html#lm
 [glm]: https://cran.r-project.org/doc/manuals/r-release/packages/stats/refman/stats.html#glm
 [glmnet]: https://glmnet.stanford.edu/reference/glmnet.html
+[susie]: https://doi.org/10.1101/501114 
+[susie_rss]: https://doi.org/10.1371/journal.pgen.1010299
 [susie-0.12.10]: https://htmlpreview.github.io/?https://raw.githubusercontent.com/stephenslab/susieR/v0.14.2/docs/reference/susie.html
 [susie-rss-0.12.10]: https://htmlpreview.github.io/?https://raw.githubusercontent.com/stephenslab/susieR/v0.14.2/docs/reference/susie_rss.html
 [susie-latest]: https://stephenslab.github.io/susieR/reference/susie.html
