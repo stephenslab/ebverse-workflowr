@@ -106,10 +106,10 @@ b <- coef(fit_glmnet,s = 0.01)
 b <- b[-1]
 plot(1:J,b,pch = 20,xlab = "SNP",ylab = "coef")
 j <- which(b_true != 0)
-points(j,b[j],pch = 1,col = "red")
+points(j,b[j],pch = 1,cex = 1.5,col = "red")
 ```
 
-Note that "L" is misspecified here:
+Notice that $L$ is misspecified here:
 
 ```{r, fig.height=3, fig.width=3}
 library(ebverse)
