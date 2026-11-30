@@ -111,7 +111,8 @@ points(j,b[j],pch = 1,col = "red")
 
 Note that "L" is misspecified here:
 
-```{r}
+```{r, fig.height=3, fig.width=3}
+library(ebverse)
 dat <- prepare_mlm_full_data(X,y,standardize = FALSE)
 fit_susie_eb <- init_susie_model(colnames(X),L = 3,
 			                     control = list(maxiter = 10,paramtol = 1e-8))
