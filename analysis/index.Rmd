@@ -4,5 +4,7 @@ site: workflowr::wflow_site
 output: workflowr::wflow_html
 ---
 
-+ [Design and implementation of SuSiE in the ebverse](susie_demo.html)
++ [Design & development of the "ebverse"](ebverse_tutorial_stephens_lab.html)
+
++ [Tests of the ebverse "susie" interface](susie_demo.html)
 
