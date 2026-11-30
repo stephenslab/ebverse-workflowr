@@ -58,9 +58,18 @@ phases of development, it is helpful to consider both the
 
 ### ggplot2 and the "tidyverse"
 
-[ggplot2][ggplot2] is different than these other R packages, of course, 
+[ggplot2][ggplot2], and more generally the [tidyverse](), is a major
+source of inspiration for me when thinking about software
+design. Although ggplot2 and the tidyverse have much different aims
+than the ebverse, some of the design principles are quite relevant to
+ebverse. (And as you probably already have noticed, inspired the
+"ebverse" name.)
 
-Add text here.
+https://doi.org/10.1111/anzs.70045
+
+https://design.tidyverse.org/unifying.html
+
+Feature bloat: https://doi.org/10.1145/503376.503406
 
 A brief introduction to the ebverse: SuSiE case study
 -----------------------------------------------------
