@@ -435,15 +435,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtree74c72f9f061ab06fd14826b28bdc6a4cde245400targetblank74c72f9a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtreed1b7cc94414ba47fe827553e95c2194d02dc55bdtargetblankd1b7cc9a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/stephenslab/ebverse-workflowr/tree/74c72f9f061ab06fd14826b28bdc6a4cde245400" target="_blank">74c72f9</a>
+<a href="https://github.com/stephenslab/ebverse-workflowr/tree/d1b7cc94414ba47fe827553e95c2194d02dc55bd" target="_blank">d1b7cc9</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtree74c72f9f061ab06fd14826b28bdc6a4cde245400targetblank74c72f9a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtreed1b7cc94414ba47fe827553e95c2194d02dc55bdtargetblankd1b7cc9a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -453,7 +453,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/stephenslab/ebverse-workflowr/tree/74c72f9f061ab06fd14826b28bdc6a4cde245400" target="_blank">74c72f9</a>.
+<a href="https://github.com/stephenslab/ebverse-workflowr/tree/d1b7cc94414ba47fe827553e95c2194d02dc55bd" target="_blank">d1b7cc9</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -512,6 +512,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/stephenslab/ebverse-workflowr/blob/d1b7cc94414ba47fe827553e95c2194d02dc55bd/analysis/ebverse_tutorial_stephens_lab.Rmd" target="_blank">d1b7cc9</a>
+</td>
+<td>
+Peter Carbonetto
+</td>
+<td>
+2026-12-01
+</td>
+<td>
+wflow_publish("ebverse_tutorial_stephens_lab.Rmd")
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/stephenslab/ebverse-workflowr/3a1950f33b0347a68a313042c00d2450d23ea170/docs/ebverse_tutorial_stephens_lab.html" target="_blank">3a1950f</a>
+</td>
+<td>
+Peter Carbonetto
+</td>
+<td>
+2026-12-01
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -912,6 +946,7 @@ principles.</p>
 genotypes of 574 individuals at 750 genetic variants (SNPs), and a
 simulated quantitative trait:</p>
 <pre class="r"><code>load(file.path(system.file(package = &quot;ebverse&quot;),&quot;datasets/jsm_data.RData&quot;))
+y &lt;- drop(scale(y,center = TRUE,scale = TRUE))
 n &lt;- nrow(X)
 J &lt;- ncol(X)
 rownames(X) &lt;- paste0(&quot;s&quot;,1:n)
@@ -1294,12 +1329,86 @@ plot(b_susie[-1],b_susie_rss[-1],pch = 20,
      xlab = &quot;susie&quot;,ylab = &quot;susie_rss&quot;)
 abline(a = 0,b = 1,lty = &quot;dotted&quot;,col = &quot;magenta&quot;)</code></pre>
 <p><img src="figure/ebverse_tutorial_stephens_lab.Rmd/susie-vs-susie-rss-1-1.png" width="330" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-susie-vs-susie-rss-1-1">
+Past versions of susie-vs-susie-rss-1-1.png
+</button>
+</p>
+<div id="fig-susie-vs-susie-rss-1-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/stephenslab/ebverse-workflowr/blob/3a1950f33b0347a68a313042c00d2450d23ea170/docs/figure/ebverse_tutorial_stephens_lab.Rmd/susie-vs-susie-rss-1-1.png" target="_blank">3a1950f</a>
+</td>
+<td>
+Peter Carbonetto
+</td>
+<td>
+2026-12-01
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <p>Comparing the PIPs:</p>
 <pre class="r"><code>par(mar = c(4,4,3,1))
 plot(fit_susie$pip,fit_susie_rss$pip,pch = 20,
      xlab = &quot;susie&quot;,ylab = &quot;susie_rss&quot;)
 abline(a = 0,b = 1,lty = &quot;dotted&quot;,col = &quot;magenta&quot;)</code></pre>
 <p><img src="figure/ebverse_tutorial_stephens_lab.Rmd/susie-vs-susie-rss-2-1.png" width="330" style="display: block; margin: auto;" /></p>
+<p>
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-susie-vs-susie-rss-2-1">
+Past versions of susie-vs-susie-rss-2-1.png
+</button>
+</p>
+<div id="fig-susie-vs-susie-rss-2-1" class="collapse">
+<div class="table-responsive">
+<table class="table table-condensed table-hover">
+<thead>
+<tr>
+<th>
+Version
+</th>
+<th>
+Author
+</th>
+<th>
+Date
+</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>
+<a href="https://github.com/stephenslab/ebverse-workflowr/blob/3a1950f33b0347a68a313042c00d2450d23ea170/docs/figure/ebverse_tutorial_stephens_lab.Rmd/susie-vs-susie-rss-2-1.png" target="_blank">3a1950f</a>
+</td>
+<td>
+Peter Carbonetto
+</td>
+<td>
+2026-12-01
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
 <p>Comparing the CSs:</p>
 <pre class="r"><code>fit_susie$sets$cs
 # $L2
@@ -1371,10 +1480,10 @@ summary(fit_susie_eb)
 <pre class="r"><code>fit_susie_eb &lt;- fit_susie_model(fit_susie_eb,dat)
 # iter       ELBO   sigma  d(ELBO) delta(b)  d(pip) d(sigma)
 # ---- ---------- ------- -------- -------- ------- --------
-#    1 -7.403e+02 00.6821       NA 8.06e-01 9.5e-01 -3.2e-01
-#    2 -7.202e+02 00.6773 +2.0e+01 9.12e-02 1.3e-01 -4.8e-03
-#    3 -7.200e+02 00.6772 +1.4e-01 8.99e-03 4.7e-03 -1.4e-04
-#    4 -7.200e+02 00.6771 +5.4e-02 6.27e-04 2.3e-04 -5.4e-05
+#    1 -6.800e+02 00.4722       NA 8.06e-01 9.5e-01 -5.3e-01
+#    2 -6.136e+02 00.4662 +6.6e+01 8.29e-02 1.2e-01 -6.0e-03
+#    3 -6.134e+02 00.4661 +1.9e-01 1.09e-02 7.2e-03 -1.1e-04
+#    4 -6.133e+02 00.4661 +6.1e-02 8.58e-04 4.6e-04 -2.3e-05
 # parameter estimation tolerance is met; model fitting is stopped</code></pre>
 <p>The model fit object includes the “state” of the model fitting, so,
 if desired, one can call <code>fit_susie_model()</code> again to improve
@@ -1383,18 +1492,18 @@ the fit further:</p>
 fit_susie_eb &lt;- fit_susie_model(fit_susie_eb,dat)
 # iter       ELBO   sigma  d(ELBO) delta(b)  d(pip) d(sigma)
 # ---- ---------- ------- -------- -------- ------- --------
-#    1 -7.199e+02 00.6771 +3.2e-02 8.00e-05 1.2e-04 -3.7e-05
-#    2 -7.199e+02 00.6771 +2.1e-02 5.46e-05 7.5e-05 -2.6e-05
+#    1 -6.133e+02 00.4660 +3.5e-02 8.45e-05 2.2e-04 -1.7e-05
+#    2 -6.133e+02 00.4660 +2.3e-02 6.32e-05 1.5e-04 -1.2e-05
 # parameter estimation tolerance is met; model fitting is stopped</code></pre>
 <p>The final step is to extract key posterior quantities, which is
 accomplished with the “summary” method:</p>
 <pre class="r"><code>res &lt;- summary(fit_susie_eb)
 res
 # SuSiE model for 740 variables with L=3 single effects.
-# residual variance is 0.6771.
-# (log) Bayes factor is 207.7472.
-# ELBO is -719.9256.
-# The smallest 95% CS has 1 variable; the largest has 701 variables.
+# residual variance is 0.4660.
+# (log) Bayes factor is 309.8396.
+# ELBO is -613.2688.
+# The smallest 95% CS has 1 variable; the largest has 700 variables.
 # 6 iterations of the IBSS algorithm were completed.</code></pre>
 <p>This summary includes Bayes factors, PIPs and CSs:</p>
 <pre class="r"><code>names(res)
@@ -1412,10 +1521,10 @@ head(res$credible_sets,n = 2)
 #   129
 head(res$posterior,n = 4)
 #             pip          mean
-# rs1 0.001360212 -5.050864e-06
-# rs2 0.001447212 -3.551489e-06
-# rs3 0.001484990  1.362018e-05
-# rs4 0.001447212 -3.551489e-06</code></pre>
+# rs1 0.001347347 -5.726156e-06
+# rs2 0.001448451 -4.302398e-06
+# rs3 0.001530864  1.687379e-05
+# rs4 0.001448451 -4.302398e-06</code></pre>
 <p>One advantage of doing it this way is that one can “delay” some
 analysis decisions such as how to report the CSs. For example, if we
 prefer 99% CSs, we would run the “summary” method again without having
@@ -1423,8 +1532,8 @@ to refit the model:</p>
 <pre class="r"><code>res &lt;- summary(fit_susie_eb,coverage = 0.99)
 head(res$credible_sets,n = 2)
 # $L1
-# rs679 rs674 rs682 rs670 
-#   679   674   682   670 
+# rs679 rs674 rs682 
+#   679   674   682 
 # 
 # $L2
 # rs129 
