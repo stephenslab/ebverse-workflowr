@@ -9,7 +9,7 @@ The aim of this tutorial is to introduce an early prototype of the
 [ebverse R package][ebverse] and the key ideas underlying its design.
 
 ```{r knitr-opts, include=FALSE}
-knitr::opts_chunk$set(comment = "#",collapse = TRUE,results = "hold",
+knitr::opts_chunk$set(comment = "#",collapse = TRUE,results = "markup",
                       fig.align = "center",dpi = 120)
 ```
 
@@ -114,13 +114,13 @@ version of SuSiE ("SuSiE-RSS"):
 
 ```{r summary-stats}
 ss <- data.frame(bhat = rep(0,J),
-                 shat = rep(0,J),
+                 sehat = rep(0,J),
 				 row.names = colnames(X))
 for (j in 1:J) {
   x <- X[,j]
   res <- summary(lm(y ~ x))$coefficients
   ss[j,"bhat"] <- res["x","Estimate"]
-  ss[j,"shat"] <- res["x","Std. Error"]
+  ss[j,"sehat"] <- res["x","Std. Error"]
 }
 R <- cor(X)
 ```
@@ -252,7 +252,7 @@ computed from a "single-SNP" linear regressions (it also needs a
 correlation matrix, or "LD matrix", as input):
 
 ```{r susie-rss}
-fit_susie_rss <- susieR::susie_rss(bhat = ss$bhat,shat = ss$shat,
+fit_susie_rss <- susieR::susie_rss(bhat = ss$bhat,shat = ss$sehat,
                                    R = R,n = n,var_y = var(y),L = 3,
 								   estimate_residual_variance = TRUE,
 								   estimate_prior_variance = TRUE,
@@ -292,48 +292,134 @@ fit_susie_rss$sets$cs
 
 Given the fact that susie and susie_rss produce can same result and
 have similar interfaces, from a usability point-of-view it is natural
-to ask if these interfaces could be combined somehow. 
+to ask if these interfaces could be combined somehow.
 
 ### ebverse
 
-```{r, eval=FALSE}
+Now let's reanalyze the data set using essentially the same SuSiE
+methods, but with a [different
+interface](https://stephenslab.github.io/ebverse/reference/susie.html). First
+load the ebverse:
+
+```{r load-ebverse}
 library(ebverse)
 ```
 
-Main susie interface is
-[here](https://stephenslab.github.io/ebverse/reference/susie.html).
-
-```{r, eval=FALSE}
-show_args(init_susie_model)
-```
-
-```{r, eval=FALSE}
-show_args(fit_susie_model)
-```
-
-Main steps:
+Rather than have a single function accomplish most of the steps of the
+analysis, it is broken down into multiple functions which perform
+less ambitious, but easier to understand, tasks:
 
 1. Prepare the data set.
 
-2. Initialize single effect regression(s).
+2. Initialize the single effect regression(s).
 
-3. Initialize SuSiE model.
+3. Initialize the SuSiE model.
 
-4. Fit SuSiE model to prepared data set.
+4. Fit the SuSiE model.
 
-5. "Summarize" SuSiE fit, *i.e.*, extract key posterior quantities
-   (PIPs, credible sets, etc).
+5. "Summarize" the SuSiE fit, *i.e.*, extract key posterior quantities
+   such as PIPs, CSs, etc.
 
-```{r, fig.height=3, fig.width=3, eval=FALSE}
+Another advantage of breaking up the analysis into these tasks is that
+it gives us much more flexibility to go beyond what the existing
+susieR interface can do. This advantage will be explored later.
+
+Here I will illustrate Steps 1–5 in a SuSiE and SuSiE-RSS analysis
+of the example data set.
+
+First, prepare the data set:
+
+```{r ebverse-prepare-data}
 dat <- prepare_mlm_full_data(X,y,standardize = FALSE)
-fit_susie_eb <- init_susie_model(colnames(X),L = 3,
-			                     control = list(maxiter = 10,paramtol = 1e-8))
+summary(dat)
+```
+
+Next, initialize the single effect regressions (SERs). Since the SERs
+will all hte same, I will initialize a single SER, and this will be
+duplicated across the $L = 3$ single effects:
+
+```{r init-ser}
+snps <- colnames(X)
+ser0 <- init_ser_model(snps,family = "normal",control = list(maxiter = 1))
+summary(ser0)
+```
+
+Now we "plug in" the SERs to initialize the SuSiE model:
+
+```{r init-susie-ebverse}
+fit_susie_eb <- init_susie_model(snps,L = 3,ser = ser0,
+                                 control = list(paramtol = 0.001))
+summary(fit_susie_eb)
+```
+
+Notice that initializing these models does not involve the data.
+
+And now we can fit the SuSiE model to the data:
+
+```{r fit-susie-ebverse}
 fit_susie_eb <- fit_susie_model(fit_susie_eb,dat)
 ```
 
-TO DO: Hide this part about predicting Y.
+The model fit object includes the "state" of the model fitting, so, if
+desired, one can call `fit_susie_model()` again to improve the fit
+further:
 
-```{r, eval=FALSE}
+```{r refit-susie-ebverse}
+dat$control$paramtol <- 1e-5
+fit_susie_eb <- fit_susie_model(fit_susie_eb,dat)
+```
+
+The final step is to extract key posterior quantities, which is
+accomplished with the "summary" method:
+
+```{r summary-susie-ebverse}
+res <- summary(fit_susie_eb)
+res
+```
+
+This summary includes Bayes factors, PIPs and CSs:
+
+```{r summary-susie-ebverse-2}
+names(res)
+head(res$credible_sets,n = 2)
+head(res$posterior,n = 4)
+```
+
+One advantage of doing it this way is that one can "delay" some
+analysis decisions such as how to report the CSs. For example, if we
+prefer 99% CSs, we would run the "summary" method again without having
+to refit the model:
+
+```{r summary-susie-ebverse-3}
+res <- summary(fit_susie_eb,coverage = 0.99)
+head(res$credible_sets,n = 2)
+```
+
+(TO DO: I'm pretty sure that these results are the nearly identical to
+the susieR results, but I should add some code to show this.)
+
+Now, importantly, performing a SuSiE-RSS analysis follows the **almost
+exact same steps**. The only difference is in the data preparation
+step:
+
+```{r susie-rss-ebverse}
+bhat  <- setNames(ss$bhat,rownames(ss))
+sehat <- setNames(ss$sehat,rownames(ss))
+dat_ss <- prepare_mlm_summary_data(R = R,bhat = bhat,sehat = sehat,
+                                   n = n,var_y = var(y))
+ser0 <- init_ser_model(snps,family = "normal",control = list(maxiter = 1,
+                                                             paramtol = 1e-4))
+fit_susie_rss_eb <- init_susie_model(colnames(X),L = 3,ser = ser0)
+fit_susie_rss_eb <- fit_susie_model(fit_susie_rss_eb,dat_ss)
+res_rss <- summary(fit_susie_rss_eb)
+res_rss
+head(res_rss$credible_sets,n = 2)
+```
+
+FIXME: The results of the SuSiE and SuSiE-RSS analyses are not quite
+the same; I must have made a mistake somewhere.
+
+```{r susie-predict, echo=FALSE, fig.show="hide"}
 b <- summary(fit_susie_eb)$posterior$mean
 X_scaled <- scale(X,center = TRUE,scale = FALSE)
 y_scaled <- drop(scale(y,center = TRUE,scale = FALSE))
