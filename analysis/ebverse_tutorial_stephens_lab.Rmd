@@ -245,7 +245,11 @@ but made worse—the `susie()` function has 41 arguments!
 names(fit_susie)
 ```
 
-Add text here.
+The other main interface in susieR is the "susie_rss" interface, which
+has many similarities to the "susie" interface, with the key
+difference being that it accepts summary statistics that have been
+computed from a "single-SNP" linear regressions (it also needs a
+correlation matrix, or "LD matrix", as input):
 
 ```{r susie-rss}
 fit_susie_rss <- susieR::susie_rss(bhat = ss$bhat,shat = ss$shat,
@@ -255,42 +259,61 @@ fit_susie_rss <- susieR::susie_rss(bhat = ss$bhat,shat = ss$shat,
 								   max_iter = 100,verbose = TRUE)
 ```
 
-Add text here.
+Given that I computed the single-SNP summary statistics and LD matrix
+using the same ${\bf X}$ and $\boldsymbol{y}$ that was provided to
+`susie()`, I expect susie_rss to produce the exact same result, and
+indeed the posterior mean coefficients, PIPs and CSs are virtually
+identical:
 
-```{r, fig.height=3, fig.width=3}
+```{r susie-vs-susie-rss-1, fig.height=3, fig.width=2.75}
 par(mar = c(4,4,3,1))
 b_susie <- coef(fit_susie)
 b_susie_rss <- coef(fit_susie_rss)
-plot(b_susie[-1],b_susie_rss[-1],pch = 20)
+plot(b_susie[-1],b_susie_rss[-1],pch = 20,
+     xlab = "susie",ylab = "susie_rss")
 abline(a = 0,b = 1,lty = "dotted",col = "magenta")
 ```
 
-Add text here.
+Comparing the PIPs:
 
-```{r}
+```{r susie-vs-susie-rss-2, fig.height=3, fig.width=2.75}
+par(mar = c(4,4,3,1))
+plot(fit_susie$pip,fit_susie_rss$pip,pch = 20,
+     xlab = "susie",ylab = "susie_rss")
+abline(a = 0,b = 1,lty = "dotted",col = "magenta")
+```
+
+Comparing the CSs:
+
+```{r susie-vs-susie-ss-3}
+fit_susie$sets$cs
 fit_susie_rss$sets$cs
 ```
 
+Given the fact that susie and susie_rss produce can same result and
+have similar interfaces, from a usability point-of-view it is natural
+to ask if these interfaces could be combined somehow. 
+
 ### ebverse
 
-```{r}
+```{r, eval=FALSE}
 library(ebverse)
 ```
 
 Main susie interface is
 [here](https://stephenslab.github.io/ebverse/reference/susie.html).
 
-```{r}
+```{r, eval=FALSE}
 show_args(init_susie_model)
 ```
 
-```{r}
+```{r, eval=FALSE}
 show_args(fit_susie_model)
 ```
 
 Main steps:
 
-1. Prepare the data set
+1. Prepare the data set.
 
 2. Initialize single effect regression(s).
 
