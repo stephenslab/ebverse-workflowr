@@ -5,8 +5,8 @@ date: December 1, 2026
 output: workflowr::wflow_html
 ---
 
-The aim of this tutorial is to introduce the [ebverse R
-package][ebverse] and the key ideas underlying its design.
+The aim of this tutorial is to introduce an early prototype of the
+[ebverse R package][ebverse] and the key ideas underlying its design.
 
 ```{r knitr-opts, include=FALSE}
 knitr::opts_chunk$set(comment = "#",collapse = TRUE,results = "hold",
@@ -42,17 +42,17 @@ Gathering ideas from other R packages
 -------------------------------------
 
 There are a few existing R interfaces that have both inspired my
-thinking, but also guide my thinking in what *not* to do.
+thinking, but also guide my thinking in what **not** to do.
 
 ### lm, glm and glmnet
 
 [lm][lm], [glm][glm] and [glmnet][glmnet] are among the most widely
 used interfaces in R for performing linear regression analyses. (Last
 I checked, glmnet had been downloaded over
-[12 million times!][cranlogs-glmnet].) So it is important to be
+[12 million times!][cranlogs-glmnet]) So it is important to be
 familiar with their interfaces, and learn from what they do well.
 Additionally, following some of their conventions might make the
-ebverse more accessible to the (many) users who have already used lm,
+ebverse more accessible to the many users who have already used lm,
 glm or glmnet.
 
 ### susieR
@@ -70,32 +70,30 @@ phases of development, it is helpful to consider both the
 [ggplot2][ggplot2] — and more generally the
 [tidyverse][tidyverse-paper], which grew out of ggplot2 — is a major
 source of inspiration for me when thinking about R package design (see
-also [this](https://design.tidyverse.org/unifying.html)). Although
-ggplot2 and the tidyverse of course have much different aims than the
-ebverse, some of the design principles I believe are quite relevant.
-(And as you probably already have figured out, tidyverse inspired the
-package name.)
+also [this](https://design.tidyverse.org/unifying.html)). Although the
+aims of ggplot2 and the tidyverse are much different than our aims,
+some of the design principles are quite relevant. (And as you probably
+already have figured out, tidyverse inspired the package name.)
 
-Also, I'm mindful of an old idea from software engineering and
-human-computer interaction (HCI) called
-["feature bloat"](https://doi.org/10.1145/503376.503406). It is just
-as relevant today as it was then.
+Also, I want to draw attention to an old idea from software
+engineering and human-computer interaction (HCI) called
+["feature bloat"](https://doi.org/10.1145/503376.503406).
 
 A brief introduction to the ebverse: SuSiE case study
 -----------------------------------------------------
 
 Here the aim is to develop some intuition by comparing the ebverse
 interface for SuSiE to two other interfaces for sparse linear
-regression, glmnet and the old susieR interface. Then building on this
-intuition we will contemplate what are the broader design principles.
+regression, glmnet and the new ("2.0") susieR interface. Then building
+on this intuition we will contemplate what are the broader design
+principles.
 
-As a running example we will use a genetic data set containing
+As a running example, we will use a genetic data set containing the
 genotypes of 574 individuals at 750 genetic variants (SNPs), and a
 simulated quantitative trait:
 
 ```{r load-data}
-load(file.path(system.file(package = "ebverse"),
-               "datasets/jsm_data.RData"))
+load(file.path(system.file(package = "ebverse"),"datasets/jsm_data.RData"))
 n <- nrow(X)
 J <- ncol(X)
 rownames(X) <- paste0("s",1:n)
@@ -104,15 +102,15 @@ names(y) <- paste0("s",1:n)
 dim(X)
 ```
 
-The truth is sparse: only 2 of the 740 SNPs affects the trait.
+The truth is sparse: only 2 of 740 SNPs affect the trait.
 
 ```{r causal-snps}
 sum(b_true != 0)
 ```
 
 Compute the single-SNP summary statistics and the LD matrix, ${\bf
-R}$, which will be useful to illustrate the summary-statistics version
-of SuSiE ("SuSiE-RSS"):
+R}$. These will be useful later to illustrate the summary-statistics
+version of SuSiE ("SuSiE-RSS"):
 
 ```{r summary-stats}
 ss <- data.frame(bhat = rep(0,J),
@@ -129,7 +127,10 @@ R <- cor(X)
 
 ### glmnet
 
-Here is what a simple glmnet analysis of these data might look like.
+With the default setting of `family = "gaussian"`, glmnet implements
+penalized linear regression with an "Elastic Net" penalty on the
+regression coefficients. Here is what a brief glmnet analysis of these
+data might look like.
 
 ```{r glmnet}
 library(glmnet)
@@ -151,8 +152,9 @@ cor(y,yp)
 ```
 
 While glmnet doesn't exactly do the sort of variable selection
-("fine-mapping") we would hope for, it is helpful at least that
-the SNPs with the largest coefficients are the true causal SNPs:
+("fine-mapping") that is achieved by SuSiE, it is at least helpful
+that the SNPs with the largest coefficients are the true causal SNPs
+(red circles):
 
 ```{r, fig.height=3, fig.width=3}
 par(mar = c(4,4,3,1))
@@ -164,9 +166,14 @@ points(j,b[j],pch = 1,cex = 1.5,col = "red")
 ```
 
 One limitation of glmnet is that one typically has to run
-cross-validation to choose the penalty parameter(s). (Here we
+cross-validation to choose the penalty parameter(s). (Here we somewhat
 arbitrarily examined the estimates from the model fit with $\lambda
 = 0.01, \alpha = 0.95$.)
+
+Also, the glmnet interface is not intuitive: it has many input
+arguments which play very different roles in the analysis, and it is
+hard to know which arguments are relevant for a given analysis, and
+how the different options interact with each other.
 
 ```{r glmnet-args}
 show_args <- function (f)
@@ -176,7 +183,13 @@ show_args(glmnet)
 
 ### susieR
 
-Add text here.
+SuSiE of course is quite different from the Elastic Net method, but at
+a high level it is also a sparse linear regression method, and its
+interface is in some respects quite similar in the sense that a single
+function, `susie()`, peforms the bulk of the analysis (data preparation,
+model specification, model fitting, post-processing of statistical
+quantities, etc). This is what a simple SuSiE analysis with the susieR
+package might look like.
 
 ```{r susie}
 library(susieR)
@@ -186,7 +199,12 @@ fit_susie <- susie(X,y,L = 3,standardize = FALSE,
                    max_iter = 100,verbose = TRUE)
 ```
 
-Notice that $L$ is misspecified here.
+Notice that $L$ is intentionally misspecified here (since the truth is
+that there are two causal SNPs).
+
+To briefly compare the glmnet coefficient estimates with the posterior
+mean estimates from susieR, we see that susieR produces a much sparser
+model, and does not shrink the largest coefficients quite so strongly:
 
 ```{r susie-vs-glmnet, fig.height=3, fig.width=2.75}
 par(mar = c(4,4,3,1))
@@ -197,26 +215,31 @@ plot(b_glmnet[-1],b_susie[-1],pch = 20,xlab = "glmnet",ylab = "susieR",
 abline(a = 0,b = 1,lty = "dotted",col = "magenta")
 ```
 
-Add text here.
+One thing glmnet does not do is produce posterior inclusion
+probabilities (PIPs) and credible sets (CSs) which are the key
+quantities needed in a fine-mapping analysis:
+
+```{r susie-cs}
+fit_susie$sets$cs
+fit_susie$pip[unlist(fit_susie$sets$cs)]
+```
+
+Here is a "PIP plot" visualizing the PIPs and CSs:
 
 ```{r susie-plot, fig.height=2.5, fig.width=3.5}
 par(mar = c(4,4,3,1))
 susie_plot(fit_susie,y = "PIP",b = (b_true != 0))
 ```
 
-Add text here.
-
-```{r}
-fit_susie$sets$cs
-```
-
-Add text here.
+Note that although we specified $L = 3$, a third CS was correctly,
+but not transparently, removed from the results.
 
 ```{r susie-args}
 show_args(susie)
 ```
 
-Add text here.
+susieR inferface has the same "feature bloat" issue as glmnet,
+but made worse—the `susie()` function has 41 arguments!
 
 ```{r susie-out}
 names(fit_susie)
