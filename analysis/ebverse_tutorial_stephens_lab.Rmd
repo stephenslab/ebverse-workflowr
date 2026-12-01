@@ -94,6 +94,7 @@ simulated quantitative trait:
 
 ```{r load-data}
 load(file.path(system.file(package = "ebverse"),"datasets/jsm_data.RData"))
+y <- drop(scale(y,center = TRUE,scale = TRUE))
 n <- nrow(X)
 J <- ncol(X)
 rownames(X) <- paste0("s",1:n)
