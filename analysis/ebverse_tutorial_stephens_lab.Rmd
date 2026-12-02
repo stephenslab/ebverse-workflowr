@@ -94,13 +94,18 @@ simulated quantitative trait:
 
 ```{r load-data}
 load(file.path(system.file(package = "ebverse"),"datasets/jsm_data.RData"))
-y <- drop(scale(y,center = TRUE,scale = TRUE))
+y <- 2*y
 n <- nrow(X)
 J <- ncol(X)
 rownames(X) <- paste0("s",1:n)
 colnames(X) <- paste0("rs",1:J)
 names(y) <- paste0("s",1:n)
 dim(X)
+```
+
+```{r, eval=FALSE}
+X <- scale(X,center = TRUE,scale = FALSE)
+y <- drop(scale(y,center = TRUE,scale = FALSE))
 ```
 
 The truth is sparse: only 2 of 740 SNPs affect the trait.
@@ -410,15 +415,25 @@ dat_ss <- prepare_mlm_summary_data(R = R,bhat = bhat,sehat = sehat,
                                    n = n,var_y = var(y))
 ser0 <- init_ser_model(snps,family = "normal",control = list(maxiter = 1,
                                                              paramtol = 1e-4))
-fit_susie_rss_eb <- init_susie_model(colnames(X),L = 3,ser = ser0)
+fit_susie_rss_eb <- init_susie_model(colnames(X),L = 3,ser = ser0,
+                                     control = list(maxiter = 10))
 fit_susie_rss_eb <- fit_susie_model(fit_susie_rss_eb,dat_ss)
 res_rss <- summary(fit_susie_rss_eb)
 res_rss
 head(res_rss$credible_sets,n = 2)
 ```
 
-FIXME: The results of the SuSiE and SuSiE-RSS analyses are not quite
-the same; I must have made a mistake somewhere.
+Addendum
+--------
+
+I've added a couple checks that the SuSiE and SuSiE-RSS analyses in
+ebverse give the same result:
+
+```{r ebverse-checks}
+res$elbo - res_rss$elbo
+range(res$posterior$mean - res_rss$posterior$mean)
+range(res$posterior$pip - res_rss$posterior$pip)
+```
 
 ```{r susie-predict, echo=FALSE, fig.show="hide"}
 b <- summary(fit_susie_eb)$posterior$mean
