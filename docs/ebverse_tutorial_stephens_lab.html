@@ -303,7 +303,7 @@ class="glyphicon glyphicon-ok text-success" aria-hidden="true"></span>
 <div class="tab-content">
 <div id="summary" class="tab-pane fade in active">
 <p>
-<strong>Last updated:</strong> 2026-12-01
+<strong>Last updated:</strong> 2026-12-02
 </p>
 <p>
 <strong>Checks:</strong> <span
@@ -435,15 +435,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtreed1b7cc94414ba47fe827553e95c2194d02dc55bdtargetblankd1b7cc9a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtree7cc797d85bf6834919591e2184287f5b62bebd5atargetblank7cc797da">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/stephenslab/ebverse-workflowr/tree/d1b7cc94414ba47fe827553e95c2194d02dc55bd" target="_blank">d1b7cc9</a>
+<a href="https://github.com/stephenslab/ebverse-workflowr/tree/7cc797d85bf6834919591e2184287f5b62bebd5a" target="_blank">7cc797d</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtreed1b7cc94414ba47fe827553e95c2194d02dc55bdtargetblankd1b7cc9a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtree7cc797d85bf6834919591e2184287f5b62bebd5atargetblank7cc797da"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -453,7 +453,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/stephenslab/ebverse-workflowr/tree/d1b7cc94414ba47fe827553e95c2194d02dc55bd" target="_blank">d1b7cc9</a>.
+<a href="https://github.com/stephenslab/ebverse-workflowr/tree/7cc797d85bf6834919591e2184287f5b62bebd5a" target="_blank">7cc797d</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -512,6 +512,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/stephenslab/ebverse-workflowr/blob/7cc797d85bf6834919591e2184287f5b62bebd5a/analysis/ebverse_tutorial_stephens_lab.Rmd" target="_blank">7cc797d</a>
+</td>
+<td>
+Peter Carbonetto
+</td>
+<td>
+2026-12-02
+</td>
+<td>
+wflow_publish("ebverse_tutorial_stephens_lab.Rmd")
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/stephenslab/ebverse-workflowr/5a33f9ae4ed52cc1127e5c956b89ba001c977c4b/docs/ebverse_tutorial_stephens_lab.html" target="_blank">5a33f9a</a>
+</td>
+<td>
+Peter Carbonetto
+</td>
+<td>
+2026-12-01
+</td>
+<td>
+Build site.
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -879,7 +913,7 @@ automatically skip the question about updating existing R packages.)</p>
 packageVersion(&quot;susieR&quot;)
 # [1] &#39;2.0.0&#39;
 packageVersion(&quot;ebverse&quot;)
-# [1] &#39;0.1.115&#39;</code></pre>
+# [1] &#39;0.1.117&#39;</code></pre>
 </div>
 <div id="gathering-ideas-from-other-r-packages" class="section level2">
 <h2>Gathering ideas from other R packages</h2>
@@ -946,7 +980,7 @@ principles.</p>
 genotypes of 574 individuals at 750 genetic variants (SNPs), and a
 simulated quantitative trait:</p>
 <pre class="r"><code>load(file.path(system.file(package = &quot;ebverse&quot;),&quot;datasets/jsm_data.RData&quot;))
-y &lt;- drop(scale(y,center = TRUE,scale = TRUE))
+y &lt;- 2*y
 n &lt;- nrow(X)
 J &lt;- ncol(X)
 rownames(X) &lt;- paste0(&quot;s&quot;,1:n)
@@ -954,6 +988,8 @@ colnames(X) &lt;- paste0(&quot;rs&quot;,1:J)
 names(y) &lt;- paste0(&quot;s&quot;,1:n)
 dim(X)
 # [1] 574 740</code></pre>
+<pre class="r"><code>X &lt;- scale(X,center = TRUE,scale = FALSE)
+y &lt;- drop(scale(y,center = TRUE,scale = FALSE))</code></pre>
 <p>The truth is sparse: only 2 of 740 SNPs affect the trait.</p>
 <pre class="r"><code>sum(b_true != 0)
 # [1] 2</code></pre>
@@ -1033,13 +1069,13 @@ b &lt;- b[-1]
 plot(1:J,b,pch = 20,xlab = &quot;SNP&quot;,ylab = &quot;coef.&quot;)
 j &lt;- which(b_true != 0)
 points(j,b[j],pch = 1,cex = 1.5,col = &quot;red&quot;)</code></pre>
-<p><img src="figure/ebverse_tutorial_stephens_lab.Rmd/unnamed-chunk-1-1.png" width="360" style="display: block; margin: auto;" /></p>
+<p><img src="figure/ebverse_tutorial_stephens_lab.Rmd/unnamed-chunk-2-1.png" width="360" style="display: block; margin: auto;" /></p>
 <p>
-<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-1-1">
-Past versions of unnamed-chunk-1-1.png
+<button type="button" class="btn btn-default btn-xs btn-workflowr btn-workflowr-fig" data-toggle="collapse" data-target="#fig-unnamed-chunk-2-1">
+Past versions of unnamed-chunk-2-1.png
 </button>
 </p>
-<div id="fig-unnamed-chunk-1-1" class="collapse">
+<div id="fig-unnamed-chunk-2-1" class="collapse">
 <div class="table-responsive">
 <table class="table table-condensed table-hover">
 <thead>
@@ -1058,7 +1094,7 @@ Date
 <tbody>
 <tr>
 <td>
-<a href="https://github.com/stephenslab/ebverse-workflowr/blob/2bb5b8c96f29630bd95134a00152d6cab40cd880/docs/figure/ebverse_tutorial_stephens_lab.Rmd/unnamed-chunk-1-1.png" target="_blank">2bb5b8c</a>
+<a href="https://github.com/stephenslab/ebverse-workflowr/blob/2bb5b8c96f29630bd95134a00152d6cab40cd880/docs/figure/ebverse_tutorial_stephens_lab.Rmd/unnamed-chunk-2-1.png" target="_blank">2bb5b8c</a>
 </td>
 <td>
 Peter Carbonetto
@@ -1069,7 +1105,7 @@ Peter Carbonetto
 </tr>
 <tr>
 <td>
-<a href="https://github.com/stephenslab/ebverse-workflowr/blob/13f657719c6ae58be8b3ffc3ab72818c2ef6a1f7/docs/figure/ebverse_tutorial_stephens_lab.Rmd/unnamed-chunk-1-1.png" target="_blank">13f6577</a>
+<a href="https://github.com/stephenslab/ebverse-workflowr/blob/13f657719c6ae58be8b3ffc3ab72818c2ef6a1f7/docs/figure/ebverse_tutorial_stephens_lab.Rmd/unnamed-chunk-2-1.png" target="_blank">13f6577</a>
 </td>
 <td>
 Peter Carbonetto
@@ -1136,10 +1172,10 @@ fit_susie &lt;- susie(X,y,L = 3,standardize = FALSE,
                    estimate_prior_variance = TRUE,
                    max_iter = 100,verbose = TRUE)
 # iter          ELBO       delta   sigma2      mem      V
-#    1     -679.5881           -   1.0000      0.15 GB  [7.77e-01, 7.18e-01, 0 x 1]
-#    2     -613.1919    6.64e+01   0.4717      0.15 GB  [6.50e-01, 7.45e-01, 0 x 1]
-#    3     -613.1691    2.28e-02   0.4660      0.15 GB  [6.47e-01, 7.46e-01, 0 x 1]
-#    4     -613.1691    8.13e-07   0.4660      0.15 GB  [6.47e-01, 7.46e-01, 0 x 1]  converged</code></pre>
+#    1    -1077.4546           -   4.0000      0.15 GB  [3.11e+00, 2.87e+00, 0 x 1]
+#    2    -1011.0584    6.64e+01   1.8868      0.15 GB  [2.60e+00, 2.98e+00, 0 x 1]
+#    3    -1011.0355    2.28e-02   1.8639      0.15 GB  [2.59e+00, 2.98e+00, 0 x 1]
+#    4    -1011.0355    8.13e-07   1.8638      0.15 GB  [2.59e+00, 2.98e+00, 0 x 1]  converged</code></pre>
 <p>Notice that <span class="math inline">\(L\)</span> is intentionally
 misspecified here (since the truth is that there are two causal
 SNPs).</p>
@@ -1288,7 +1324,8 @@ from the results.</p>
 # alpha0
 # beta0
 # init_only
-# slot_prior</code></pre>
+# slot_prior
+# prior</code></pre>
 <p>susieR inferface has the same “feature bloat” issue as glmnet, but
 made worse—the <code>susie()</code> function has 41 arguments!</p>
 <pre class="r"><code>names(fit_susie)
@@ -1311,10 +1348,10 @@ correlation matrix, or “LD matrix”, as input):</p>
                                    max_iter = 100,verbose = TRUE)
 # WARNING: estimate_residual_variance = TRUE is not recommended unless R is the &quot;in-sample&quot; R matrix; that is, the correlation matrix obtained using the exact same data matrix X that was used for the other summary statistics. If R is in-sample, set R_finite = FALSE to silence this warning. When covariates are included in the univariate regressions that produced the summary statistics, also consider removing these effects from X before computing R.
 # iter          ELBO       delta   sigma2      mem      V
-#    1     -679.5881           -   1.0000      0.15 GB  [3.56e-01, 1.72e-01, 0 x 1]
-#    2     -613.1919    6.64e+01   0.4717      0.15 GB  [2.98e-01, 1.79e-01, 0 x 1]
-#    3     -613.1691    2.28e-02   0.4660      0.15 GB  [2.96e-01, 1.79e-01, 0 x 1]
-#    4     -613.1691    8.13e-07   0.4660      0.15 GB  [2.96e-01, 1.79e-01, 0 x 1]  converged</code></pre>
+#    1    -1077.4546           -   4.0000      0.15 GB  [1.42e+00, 6.87e-01, 0 x 1]
+#    2    -1011.0584    6.64e+01   1.8868      0.15 GB  [1.19e+00, 7.16e-01, 0 x 1]
+#    3    -1011.0355    2.28e-02   1.8639      0.15 GB  [1.18e+00, 7.16e-01, 0 x 1]
+#    4    -1011.0355    8.13e-07   1.8638      0.15 GB  [1.18e+00, 7.16e-01, 0 x 1]  converged</code></pre>
 <p>Given that I computed the single-SNP summary statistics and LD matrix
 using the same <span class="math inline">\({\bf X}\)</span> and <span
 class="math inline">\(\boldsymbol{y}\)</span> that was provided to
@@ -1480,10 +1517,10 @@ summary(fit_susie_eb)
 <pre class="r"><code>fit_susie_eb &lt;- fit_susie_model(fit_susie_eb,dat)
 # iter       ELBO   sigma  d(ELBO) delta(b)  d(pip) d(sigma)
 # ---- ---------- ------- -------- -------- ------- --------
-#    1 -6.800e+02 00.4722       NA 8.06e-01 9.5e-01 -5.3e-01
-#    2 -6.136e+02 00.4662 +6.6e+01 8.29e-02 1.2e-01 -6.0e-03
-#    3 -6.134e+02 00.4661 +1.9e-01 1.09e-02 7.2e-03 -1.1e-04
-#    4 -6.133e+02 00.4661 +6.1e-02 8.58e-04 4.6e-04 -2.3e-05
+#    1 -1.084e+03 01.8641       NA 1.69e+00 1.0e+00 +8.6e-01
+#    2 -1.012e+03 01.8654 +7.2e+01 7.64e-01 4.0e-01 +1.2e-03
+#    3 -1.011e+03 01.8643 +3.2e-01 4.96e-02 1.5e-02 -1.0e-03
+#    4 -1.011e+03 01.8642 +7.0e-02 2.97e-03 5.4e-04 -1.0e-04
 # parameter estimation tolerance is met; model fitting is stopped</code></pre>
 <p>The model fit object includes the “state” of the model fitting, so,
 if desired, one can call <code>fit_susie_model()</code> again to improve
@@ -1492,17 +1529,17 @@ the fit further:</p>
 fit_susie_eb &lt;- fit_susie_model(fit_susie_eb,dat)
 # iter       ELBO   sigma  d(ELBO) delta(b)  d(pip) d(sigma)
 # ---- ---------- ------- -------- -------- ------- --------
-#    1 -6.133e+02 00.4660 +3.5e-02 8.45e-05 2.2e-04 -1.7e-05
-#    2 -6.133e+02 00.4660 +2.3e-02 6.32e-05 1.5e-04 -1.2e-05
+#    1 -1.011e+03 01.8642 +3.9e-02 1.42e-04 2.5e-04 -7.3e-05
+#    2 -1.011e+03 01.8641 +2.4e-02 1.38e-04 1.6e-04 -5.3e-05
 # parameter estimation tolerance is met; model fitting is stopped</code></pre>
 <p>The final step is to extract key posterior quantities, which is
 accomplished with the “summary” method:</p>
 <pre class="r"><code>res &lt;- summary(fit_susie_eb)
 res
 # SuSiE model for 740 variables with L=3 single effects.
-# residual variance is 0.4660.
-# (log) Bayes factor is 309.8396.
-# ELBO is -613.2688.
+# residual variance is 1.8641.
+# (log) Bayes factor is 309.8341.
+# ELBO is -1011.1389.
 # The smallest 95% CS has 1 variable; the largest has 700 variables.
 # 6 iterations of the IBSS algorithm were completed.</code></pre>
 <p>This summary includes Bayes factors, PIPs and CSs:</p>
@@ -1521,10 +1558,10 @@ head(res$credible_sets,n = 2)
 #   129
 head(res$posterior,n = 4)
 #             pip          mean
-# rs1 0.001347347 -5.726156e-06
-# rs2 0.001448451 -4.302398e-06
-# rs3 0.001530864  1.687379e-05
-# rs4 0.001448451 -4.302398e-06</code></pre>
+# rs1 0.001347061 -1.182105e-05
+# rs2 0.001451910 -8.954431e-06
+# rs3 0.001537563  3.512789e-05
+# rs4 0.001451910 -8.954431e-06</code></pre>
 <p>One advantage of doing it this way is that one can “delay” some
 analysis decisions such as how to report the CSs. For example, if we
 prefer 99% CSs, we would run the “summary” method again without having
@@ -1549,84 +1586,29 @@ dat_ss &lt;- prepare_mlm_summary_data(R = R,bhat = bhat,sehat = sehat,
                                    n = n,var_y = var(y))
 ser0 &lt;- init_ser_model(snps,family = &quot;normal&quot;,control = list(maxiter = 1,
                                                              paramtol = 1e-4))
-fit_susie_rss_eb &lt;- init_susie_model(colnames(X),L = 3,ser = ser0)
+fit_susie_rss_eb &lt;- init_susie_model(colnames(X),L = 3,ser = ser0,
+                                     control = list(maxiter = 10))
 fit_susie_rss_eb &lt;- fit_susie_model(fit_susie_rss_eb,dat_ss)
 # iter       ELBO   sigma  d(ELBO) delta(b)  d(pip) d(sigma)
 # ---- ---------- ------- -------- -------- ------- --------
-#    1 -6.800e+02 00.4722       NA 8.06e-01 9.5e-01 -5.3e-01
-#    2 -6.136e+02 00.4662 +6.6e+01 8.29e-02 1.2e-01 -6.0e-03
-#    3 -6.134e+02 00.4661 +1.9e-01 1.09e-02 7.2e-03 -1.1e-04
-#    4 -6.133e+02 00.4661 +6.1e-02 8.58e-04 4.6e-04 -2.3e-05
-#    5 -6.133e+02 00.4660 +3.5e-02 8.45e-05 2.2e-04 -1.7e-05
-#    6 -6.133e+02 00.4660 +2.3e-02 6.32e-05 1.5e-04 -1.2e-05
-#    7 -6.133e+02 00.4660 +1.6e-02 4.26e-05 1.1e-04 -9.2e-06
-#    8 -6.132e+02 00.4660 +1.2e-02 3.03e-05 8.2e-05 -7.1e-06
-#    9 -6.132e+02 00.4660 +8.8e-03 2.25e-05 6.3e-05 -5.6e-06
-#   10 -6.132e+02 00.4660 +6.9e-03 1.73e-05 5.1e-05 -4.6e-06
-#   11 -6.132e+02 00.4660 +5.6e-03 1.37e-05 4.1e-05 -3.8e-06
-#   12 -6.132e+02 00.4660 +4.6e-03 1.11e-05 3.4e-05 -3.2e-06
-#   13 -6.132e+02 00.4660 +3.8e-03 9.17e-06 2.9e-05 -2.7e-06
-#   14 -6.132e+02 00.4660 +3.3e-03 7.69e-06 2.5e-05 -2.3e-06
-#   15 -6.132e+02 00.4660 +2.8e-03 6.54e-06 2.1e-05 -2.0e-06
-#   16 -6.132e+02 00.4660 +2.4e-03 5.62e-06 1.8e-05 -1.8e-06
-#   17 -6.132e+02 00.4660 +2.1e-03 4.89e-06 1.6e-05 -1.6e-06
-#   18 -6.132e+02 00.4660 +1.9e-03 4.28e-06 1.4e-05 -1.4e-06
-#   19 -6.132e+02 00.4660 +1.7e-03 3.78e-06 1.3e-05 -1.2e-06
-#   20 -6.132e+02 00.4660 +1.5e-03 3.37e-06 1.1e-05 -1.1e-06
-#   21 -6.132e+02 00.4660 +1.4e-03 3.02e-06 1.0e-05 -1.0e-06
-#   22 -6.132e+02 00.4660 +1.2e-03 2.72e-06 9.4e-06 -9.2e-07
-#   23 -6.132e+02 00.4660 +1.1e-03 2.46e-06 8.5e-06 -8.4e-07
-#   24 -6.132e+02 00.4660 +1.0e-03 2.24e-06 7.8e-06 -7.7e-07
-#   25 -6.132e+02 00.4660 +9.3e-04 2.04e-06 7.2e-06 -7.1e-07
-#   26 -6.132e+02 00.4660 +8.6e-04 1.87e-06 6.6e-06 -6.5e-07
-#   27 -6.132e+02 00.4660 +7.9e-04 1.72e-06 6.1e-06 -6.1e-07
-#   28 -6.132e+02 00.4660 +7.3e-04 1.59e-06 5.6e-06 -5.6e-07
-#   29 -6.132e+02 00.4660 +6.8e-04 1.47e-06 5.2e-06 -5.2e-07
-#   30 -6.132e+02 00.4660 +6.3e-04 1.37e-06 4.9e-06 -4.9e-07
-#   31 -6.132e+02 00.4660 +5.9e-04 1.27e-06 4.6e-06 -4.6e-07
-#   32 -6.132e+02 00.4660 +5.5e-04 1.19e-06 4.3e-06 -4.3e-07
-#   33 -6.132e+02 00.4660 +5.2e-04 1.11e-06 4.0e-06 -4.0e-07
-#   34 -6.132e+02 00.4660 +4.9e-04 1.04e-06 3.8e-06 -3.8e-07
-#   35 -6.132e+02 00.4660 +4.6e-04 9.77e-07 3.5e-06 -3.6e-07
-#   36 -6.132e+02 00.4660 +4.3e-04 9.19e-07 3.3e-06 -3.4e-07
-#   37 -6.132e+02 00.4660 +4.1e-04 8.66e-07 3.1e-06 -3.2e-07
-#   38 -6.132e+02 00.4660 +3.9e-04 8.18e-07 3.0e-06 -3.0e-07
-#   39 -6.132e+02 00.4660 +3.7e-04 7.73e-07 2.8e-06 -2.9e-07
-#   40 -6.132e+02 00.4660 +3.5e-04 7.32e-07 2.7e-06 -2.7e-07
-#   41 -6.132e+02 00.4660 +3.3e-04 6.95e-07 2.5e-06 -2.6e-07
-#   42 -6.132e+02 00.4660 +3.1e-04 6.60e-07 2.4e-06 -2.5e-07
-#   43 -6.132e+02 00.4660 +3.0e-04 6.27e-07 2.3e-06 -2.4e-07
-#   44 -6.132e+02 00.4660 +2.8e-04 5.97e-07 2.2e-06 -2.2e-07
-#   45 -6.132e+02 00.4660 +2.7e-04 5.69e-07 2.1e-06 -2.1e-07
-#   46 -6.132e+02 00.4660 +2.6e-04 5.43e-07 2.0e-06 -2.1e-07
-#   47 -6.132e+02 00.4660 +2.5e-04 5.19e-07 1.9e-06 -2.0e-07
-#   48 -6.132e+02 00.4660 +2.4e-04 4.96e-07 1.8e-06 -1.9e-07
-#   49 -6.132e+02 00.4660 +2.3e-04 4.75e-07 1.8e-06 -1.8e-07
-#   50 -6.132e+02 00.4660 +2.2e-04 4.55e-07 1.7e-06 -1.7e-07
-#   51 -6.132e+02 00.4660 +2.1e-04 4.36e-07 1.6e-06 -1.7e-07
-#   52 -6.132e+02 00.4660 +2.0e-04 4.19e-07 1.6e-06 -1.6e-07
-#   53 -6.132e+02 00.4660 +1.9e-04 4.02e-07 1.5e-06 -1.5e-07
-#   54 -6.132e+02 00.4660 +1.9e-04 3.87e-07 1.4e-06 -1.5e-07
-#   55 -6.132e+02 00.4660 +1.8e-04 3.72e-07 1.4e-06 -1.4e-07
-#   56 -6.132e+02 00.4660 +1.7e-04 3.58e-07 1.3e-06 -1.4e-07
-#   57 -6.132e+02 00.4660 +1.7e-04 3.45e-07 1.3e-06 -1.3e-07
-#   58 -6.132e+02 00.4660 +1.6e-04 3.33e-07 1.2e-06 -1.3e-07
-#   59 -6.132e+02 00.4660 +1.5e-04 3.21e-07 1.2e-06 -1.2e-07
-#   60 -6.132e+02 00.4660 +1.5e-04 3.10e-07 1.2e-06 -1.2e-07
-#   61 -6.132e+02 00.4660 +1.4e-04 2.99e-07 1.1e-06 -1.2e-07
-#   62 -6.132e+02 00.4660 +1.4e-04 2.89e-07 1.1e-06 -1.1e-07
-#   63 -6.132e+02 00.4660 +1.4e-04 2.80e-07 1.0e-06 -1.1e-07
-#   64 -6.132e+02 00.4660 +1.3e-04 2.71e-07 1.0e-06 -1.0e-07
-#   65 -6.132e+02 00.4660 +1.3e-04 2.62e-07 9.8e-07 -1.0e-07
-# parameter estimation tolerance is met; model fitting is stopped
+#    1 -1.084e+03 01.8641       NA 1.69e+00 1.0e+00 +8.6e-01
+#    2 -1.012e+03 01.8654 +7.2e+01 7.64e-01 4.0e-01 +1.2e-03
+#    3 -1.011e+03 01.8643 +3.2e-01 4.96e-02 1.5e-02 -1.0e-03
+#    4 -1.011e+03 01.8642 +7.0e-02 2.97e-03 5.4e-04 -1.0e-04
+#    5 -1.011e+03 01.8642 +3.9e-02 1.42e-04 2.5e-04 -7.3e-05
+#    6 -1.011e+03 01.8641 +2.4e-02 1.38e-04 1.6e-04 -5.3e-05
+#    7 -1.011e+03 01.8641 +1.7e-02 9.11e-05 1.2e-04 -3.9e-05
+#    8 -1.011e+03 01.8640 +1.2e-02 6.43e-05 8.6e-05 -3.0e-05
+#    9 -1.011e+03 01.8640 +9.2e-03 4.75e-05 6.6e-05 -2.3e-05
+#   10 -1.011e+03 01.8640 +7.2e-03 3.63e-05 5.3e-05 -1.9e-05
 res_rss &lt;- summary(fit_susie_rss_eb)
 res_rss
 # SuSiE model for 740 variables with L=3 single effects.
-# residual variance is 0.4660.
-# (log) Bayes factor is 309.9839.
-# ELBO is -613.1770.
-# The smallest 95% CS has 1 variable; the largest has 703 variables.
-# 65 iterations of the IBSS algorithm were completed.
+# residual variance is 1.8640.
+# (log) Bayes factor is 309.9050.
+# ELBO is -1011.0934.
+# The smallest 95% CS has 1 variable; the largest has 701 variables.
+# 10 iterations of the IBSS algorithm were completed.
 head(res_rss$credible_sets,n = 2)
 # $L1
 # rs679 rs674 rs682 
@@ -1635,8 +1617,18 @@ head(res_rss$credible_sets,n = 2)
 # $L2
 # rs129 
 #   129</code></pre>
-<p>FIXME: The results of the SuSiE and SuSiE-RSS analyses are not quite
-the same; I must have made a mistake somewhere.</p>
+</div>
+</div>
+<div id="addendum" class="section level2">
+<h2>Addendum</h2>
+<p>I’ve added a couple checks that the SuSiE and SuSiE-RSS analyses in
+ebverse give the same result:</p>
+<pre class="r"><code>res$elbo - res_rss$elbo
+# [1] -0.04545497
+range(res$posterior$mean - res_rss$posterior$mean)
+# [1] -0.0002211958  0.0002392461
+range(res$posterior$pip - res_rss$posterior$pip)
+# [1] -5.625495e-05  3.202833e-04</code></pre>
 <br>
 <p>
 <button type="button" class="btn btn-default btn-workflowr btn-workflowr-sessioninfo" data-toggle="collapse" data-target="#workflowr-sessioninfo" style="display: block;">
@@ -1664,7 +1656,7 @@ Session information
 # [1] stats     graphics  grDevices utils     datasets  methods   base     
 # 
 # other attached packages:
-# [1] ebverse_0.1-115 susieR_2.0.0    glmnet_4.1-9    Matrix_1.6-5   
+# [1] ebverse_0.1-117 susieR_2.0.0    glmnet_4.1-9    Matrix_1.6-5   
 # 
 # loaded via a namespace (and not attached):
 #  [1] generics_0.1.4      sass_0.4.10         shape_1.4.6.1      
@@ -1689,7 +1681,6 @@ Session information
 # [58] tibble_3.3.0        knitr_1.50          dichromat_2.0-0.1  
 # [61] farver_2.1.2        htmltools_0.5.8.1   rmarkdown_2.29     
 # [64] compiler_4.3.3</code></pre>
-</div>
 </div>
 </div>
 </div>
