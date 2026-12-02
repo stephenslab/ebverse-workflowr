@@ -103,11 +103,6 @@ names(y) <- paste0("s",1:n)
 dim(X)
 ```
 
-```{r, eval=FALSE}
-X <- scale(X,center = TRUE,scale = FALSE)
-y <- drop(scale(y,center = TRUE,scale = FALSE))
-```
-
 The truth is sparse: only 2 of 740 SNPs affect the trait.
 
 ```{r causal-snps}
