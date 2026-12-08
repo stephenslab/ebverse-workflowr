@@ -303,7 +303,8 @@ interface](https://stephenslab.github.io/ebverse/reference/susie.html). First
 load the ebverse:
 
 ```{r load-ebverse}
-library(ebverse)
+devtools::load_all("~/git/ebverse")
+# library(ebverse)
 ```
 
 Rather than have a single function accomplish most of the steps of the
@@ -378,22 +379,14 @@ res <- summary(fit_susie_eb)
 res
 ```
 
-This summary includes Bayes factors, PIPs and CSs:
-
-```{r summary-susie-ebverse-2}
-names(res)
-head(res$credible_sets,n = 2)
-head(res$posterior,n = 4)
-```
-
 One advantage of doing it this way is that one can "delay" some
 analysis decisions such as how to report the CSs. For example, if we
-prefer 99% CSs, we would run the "summary" method again without having
+prefer 85% CSs, we would run the "summary" method again without having
 to refit the model:
 
 ```{r summary-susie-ebverse-3}
-res <- summary(fit_susie_eb,coverage = 0.99)
-head(res$credible_sets,n = 2)
+res <- summary(fit_susie_eb,coverage = 0.85)
+res
 ```
 
 (TO DO: I'm pretty sure that these results are the nearly identical to
@@ -425,6 +418,16 @@ I've added a couple checks that the SuSiE and SuSiE-RSS analyses in
 ebverse give the same result:
 
 ```{r ebverse-checks}
+fit_susie_eb$control$paramtol <- 1e-8
+fit_susie_eb$control$maxiter <- 100
+fit_susie_eb$control$verbose <- "none"
+fit_susie_eb <- fit_susie_model(fit_susie_eb,dat)
+fit_susie_rss_eb$control$paramtol <- 1e-8
+fit_susie_rss_eb$control$maxiter  <- 100
+fit_susie_rss_eb$control$verbose  <- "none"
+fit_susie_rss_eb <- fit_susie_model(fit_susie_rss_eb,dat_ss)
+res     <- summary(fit_susie_eb)
+res_rss <- summary(fit_susie_rss_eb)
 res$elbo - res_rss$elbo
 range(res$posterior$mean - res_rss$posterior$mean)
 range(res$posterior$pip - res_rss$posterior$pip)
