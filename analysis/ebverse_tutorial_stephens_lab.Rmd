@@ -303,8 +303,7 @@ interface](https://stephenslab.github.io/ebverse/reference/susie.html). First
 load the ebverse:
 
 ```{r load-ebverse}
-devtools::load_all("~/git/ebverse")
-# library(ebverse)
+library(ebverse)
 ```
 
 Rather than have a single function accomplish most of the steps of the
