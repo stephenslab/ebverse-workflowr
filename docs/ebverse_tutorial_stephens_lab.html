@@ -435,15 +435,15 @@ project makes it easier to run your code on other machines.</p>
 <div class="panel panel-default">
 <div class="panel-heading">
 <p class="panel-title">
-<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtree429fb504f370301997f5603b44c2b16336f201d6targetblank429fb50a">
+<a data-toggle="collapse" data-parent="#workflowr-checks" href="#strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtree84729d27d14d5b3d9951cb80e2453070608fb2b5targetblank84729d2a">
 <span class="glyphicon glyphicon-ok text-success"
 aria-hidden="true"></span> <strong>Repository version:</strong>
-<a href="https://github.com/stephenslab/ebverse-workflowr/tree/429fb504f370301997f5603b44c2b16336f201d6" target="_blank">429fb50</a>
+<a href="https://github.com/stephenslab/ebverse-workflowr/tree/84729d27d14d5b3d9951cb80e2453070608fb2b5" target="_blank">84729d2</a>
 </a>
 </p>
 </div>
 <div
-id="strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtree429fb504f370301997f5603b44c2b16336f201d6targetblank429fb50a"
+id="strongRepositoryversionstrongahrefhttpsgithubcomstephenslabebverseworkflowrtree84729d27d14d5b3d9951cb80e2453070608fb2b5targetblank84729d2a"
 class="panel-collapse collapse">
 <div class="panel-body">
 <p>
@@ -453,7 +453,7 @@ reproducibility.
 </p>
 <p>
 The results in this page were generated with repository version
-<a href="https://github.com/stephenslab/ebverse-workflowr/tree/429fb504f370301997f5603b44c2b16336f201d6" target="_blank">429fb50</a>.
+<a href="https://github.com/stephenslab/ebverse-workflowr/tree/84729d27d14d5b3d9951cb80e2453070608fb2b5" target="_blank">84729d2</a>.
 See the <em>Past versions</em> tab to see a history of the changes made
 to the R Markdown and HTML files.
 </p>
@@ -512,6 +512,40 @@ Message
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+Rmd
+</td>
+<td>
+<a href="https://github.com/stephenslab/ebverse-workflowr/blob/84729d27d14d5b3d9951cb80e2453070608fb2b5/analysis/ebverse_tutorial_stephens_lab.Rmd" target="_blank">84729d2</a>
+</td>
+<td>
+Peter Carbonetto
+</td>
+<td>
+2026-12-08
+</td>
+<td>
+workflowr::wflow_publish("ebverse_tutorial_stephens_lab.Rmd")
+</td>
+</tr>
+<tr>
+<td>
+html
+</td>
+<td>
+<a href="https://rawcdn.githack.com/stephenslab/ebverse-workflowr/01cc125054a3fae0f40b285b26ccd70e9f2b6874/docs/ebverse_tutorial_stephens_lab.html" target="_blank">01cc125</a>
+</td>
+<td>
+Peter Carbonetto
+</td>
+<td>
+2026-12-08
+</td>
+<td>
+Published the ebverse_tutorial_stephens_lab workflowr analysis.
+</td>
+</tr>
 <tr>
 <td>
 Rmd
@@ -964,7 +998,7 @@ automatically skip the question about updating existing R packages.)</p>
 packageVersion(&quot;susieR&quot;)
 # [1] &#39;2.0.0&#39;
 packageVersion(&quot;ebverse&quot;)
-# [1] &#39;0.1.117&#39;</code></pre>
+# [1] &#39;0.1.136&#39;</code></pre>
 </div>
 <div id="gathering-ideas-from-other-r-packages" class="section level2">
 <h2>Gathering ideas from other R packages</h2>
@@ -1152,6 +1186,17 @@ Date
 </tr>
 </thead>
 <tbody>
+<tr>
+<td>
+<a href="https://github.com/stephenslab/ebverse-workflowr/blob/01cc125054a3fae0f40b285b26ccd70e9f2b6874/docs/figure/ebverse_tutorial_stephens_lab.Rmd/unnamed-chunk-1-1.png" target="_blank">01cc125</a>
+</td>
+<td>
+Peter Carbonetto
+</td>
+<td>
+2026-12-08
+</td>
+</tr>
 <tr>
 <td>
 <a href="https://github.com/stephenslab/ebverse-workflowr/blob/2512048b38420a904516fce303ecc0645917b463/docs/figure/ebverse_tutorial_stephens_lab.Rmd/unnamed-chunk-1-1.png" target="_blank">2512048</a>
@@ -1562,14 +1607,12 @@ ask if these interfaces could be combined somehow.</p>
 methods, but with a <a
 href="https://stephenslab.github.io/ebverse/reference/susie.html">different
 interface</a>. First load the ebverse:</p>
-<pre class="r"><code>devtools::load_all(&quot;~/git/ebverse&quot;)
-# ℹ Loading ebverse
+<pre class="r"><code>library(ebverse)
 # Registered S3 methods overwritten by &#39;ebverse&#39;:
 #   method        from  
 #   coef.susie    susieR
 #   predict.susie susieR
-#   summary.susie susieR
-# library(ebverse)</code></pre>
+#   summary.susie susieR</code></pre>
 <p>Rather than have a single function accomplish most of the steps of
 the analysis, it is broken down into multiple functions which perform
 less ambitious, but easier to understand, tasks:</p>
@@ -1764,37 +1807,31 @@ Session information
 # [1] stats     graphics  grDevices utils     datasets  methods   base     
 # 
 # other attached packages:
-# [1] ebverse_0.1-135 susieR_2.0.0    glmnet_4.1-9    Matrix_1.6-5   
+# [1] ebverse_0.1-136 susieR_2.0.0    glmnet_4.1-9    Matrix_1.6-5   
 # 
 # loaded via a namespace (and not attached):
-#  [1] gtable_0.3.6        shape_1.4.6.1       xfun_0.52          
-#  [4] bslib_0.9.0         ggplot2_3.5.2       remotes_2.5.0      
-#  [7] htmlwidgets_1.6.4   devtools_2.4.5      lattice_0.22-5     
-# [10] vctrs_0.6.5         tools_4.3.3         generics_0.1.4     
-# [13] parallel_4.3.3      tibble_3.3.0        pkgconfig_2.0.3    
-# [16] RColorBrewer_1.1-3  desc_1.4.3          RcppParallel_5.1.10
-# [19] lifecycle_1.0.5     compiler_4.3.3      farver_2.1.2       
-# [22] stringr_1.5.1       git2r_0.33.0        codetools_0.2-19   
-# [25] httpuv_1.6.14       usethis_3.2.2       htmltools_0.5.8.1  
-# [28] sass_0.4.10         yaml_2.3.10         urlchecker_1.0.1   
-# [31] later_1.4.2         pillar_1.11.0       crayon_1.5.3       
-# [34] jquerylib_0.1.4     whisker_0.4.1       ellipsis_0.3.2     
-# [37] cachem_1.1.0        sessioninfo_1.2.4   iterators_1.0.14   
-# [40] foreach_1.5.2       mime_0.13           tidyselect_1.2.1   
-# [43] digest_0.6.37       stringi_1.8.7       purrr_1.0.4        
-# [46] dplyr_1.1.4         splines_4.3.3       cowplot_1.1.3      
-# [49] rprojroot_2.1.1     fastmap_1.2.0       grid_4.3.3         
-# [52] cli_3.6.5           magrittr_2.0.3      dichromat_2.0-0.1  
-# [55] Rfast_2.1.0         survival_3.5-8      pkgbuild_1.4.8     
-# [58] scales_1.4.0        promises_1.3.3      RcppZiggurat_0.1.6 
-# [61] rmarkdown_2.29      matrixStats_1.2.0   workflowr_1.7.1    
-# [64] memoise_2.0.1       shiny_1.11.1        evaluate_1.0.4     
-# [67] knitr_1.50          irlba_2.3.5.1       miniUI_0.1.2       
-# [70] profvis_0.4.0       rlang_1.1.6         Rcpp_1.1.0         
-# [73] mixsqp_0.3-54       xtable_1.8-4        glue_1.8.0         
-# [76] pkgload_1.5.3       rstudioapi_0.15.0   reshape_0.8.9      
-# [79] jsonlite_2.0.0      R6_2.6.1            plyr_1.8.9         
-# [82] fs_1.6.6</code></pre>
+#  [1] generics_0.1.4      sass_0.4.10         shape_1.4.6.1      
+#  [4] stringi_1.8.7       lattice_0.22-5      digest_0.6.37      
+#  [7] magrittr_2.0.3      evaluate_1.0.4      grid_4.3.3         
+# [10] RColorBrewer_1.1-3  iterators_1.0.14    fastmap_1.2.0      
+# [13] plyr_1.8.9          foreach_1.5.2       rprojroot_2.1.1    
+# [16] workflowr_1.7.1     jsonlite_2.0.0      whisker_0.4.1      
+# [19] reshape_0.8.9       survival_3.5-8      mixsqp_0.3-54      
+# [22] promises_1.3.3      scales_1.4.0        codetools_0.2-19   
+# [25] jquerylib_0.1.4     cli_3.6.5           rlang_1.1.6        
+# [28] crayon_1.5.3        cowplot_1.1.3       splines_4.3.3      
+# [31] cachem_1.1.0        yaml_2.3.10         tools_4.3.3        
+# [34] parallel_4.3.3      dplyr_1.1.4         ggplot2_3.5.2      
+# [37] httpuv_1.6.14       Rfast_2.1.0         RcppZiggurat_0.1.6 
+# [40] vctrs_0.6.5         R6_2.6.1            matrixStats_1.2.0  
+# [43] lifecycle_1.0.5     git2r_0.33.0        stringr_1.5.1      
+# [46] fs_1.6.6            irlba_2.3.5.1       pkgconfig_2.0.3    
+# [49] RcppParallel_5.1.10 pillar_1.11.0       bslib_0.9.0        
+# [52] later_1.4.2         gtable_0.3.6        glue_1.8.0         
+# [55] Rcpp_1.1.0          tidyselect_1.2.1    xfun_0.52          
+# [58] tibble_3.3.0        knitr_1.50          dichromat_2.0-0.1  
+# [61] farver_2.1.2        htmltools_0.5.8.1   rmarkdown_2.29     
+# [64] compiler_4.3.3</code></pre>
 </div>
 </div>
 </div>
