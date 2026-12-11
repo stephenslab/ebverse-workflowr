@@ -43,8 +43,6 @@ suppressMessages(fit_susie_rss <-
 t1 <- proc.time()
 print(t1 - t0)
 
-stop()
-
 # ebverse, full data
 library(ebverse)
 packageVersion("ebverse") # 0.1.150
