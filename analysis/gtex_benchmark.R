@@ -1,0 +1,5 @@
+library(susieR)
+packageVersion("susieR")
+t0 <- proc.time()
+t1 <- proc.time()
+print(t1 - t0)

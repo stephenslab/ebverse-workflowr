@@ -1,7 +1,7 @@
 ---
 title: Design & development of the "ebverse"
 author: Peter Carbonetto
-date: December 1, 2026
+date: December 11, 2026
 output: workflowr::wflow_html
 ---
 
@@ -303,7 +303,8 @@ interface](https://stephenslab.github.io/ebverse/reference/susie.html). First
 load the ebverse:
 
 ```{r load-ebverse}
-library(ebverse)
+# library(ebverse)
+devtools::load_all("~/git/ebverse")
 ```
 
 Rather than have a single function accomplish most of the steps of the
@@ -388,6 +389,17 @@ res <- summary(fit_susie_eb,coverage = 0.85)
 res
 ```
 
+Let's now repeat the same analysis with pipe operator to show how the
+interface is compatible with pipes:
+
+```{r susie-pipes}
+init_susie_model(snps,L = 3,ser = ser0,
+                 control = list(paramtol = 0.001)) |>
+  fit_susie_model(dat) ->
+  fit_susie_eb
+summary(fit_susie_eb)
+```
+
 (TO DO: I'm pretty sure that these results are the nearly identical to
 the susieR results, but I should add some code to show this.)
 
@@ -408,6 +420,16 @@ fit_susie_rss_eb <- fit_susie_model(fit_susie_rss_eb,dat_ss)
 res_rss <- summary(fit_susie_rss_eb)
 res_rss
 head(res_rss$credible_sets,n = 2)
+```
+
+The same, but with pipes:
+
+```{r susie-rss-pipes}
+init_susie_model(colnames(X),L = 3,ser = ser0,
+                 control = list(maxiter = 10)) |>
+  fit_susie_model(dat_ss) ->
+  fit_susie_rss_eb
+summary(fit_susie_rss_eb)
 ```
 
 Addendum
