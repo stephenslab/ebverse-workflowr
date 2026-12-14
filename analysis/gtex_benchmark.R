@@ -1,4 +1,5 @@
 # Small timing benchmark using a GTEx data set.
+set.seed(1)
 load("../data/gtex_aurka_muscle.RData")
 storage.mode(X) <- "double"
 n <- nrow(X)
