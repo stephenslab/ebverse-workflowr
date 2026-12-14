@@ -19,7 +19,7 @@ for (j in 1:J) {
 R <- cor(X)
 
 library(susieR)
-packageVersion("susieR") # 2.0.0
+cat("susieR",as.character(packageVersion("susieR")),"\n")
 
 # susieR::susie
 cat("susieR::susie():\n")
@@ -47,7 +47,7 @@ print(t1 - t0)
 
 # ebverse, sample-level ("full") data
 library(ebverse)
-packageVersion("ebverse") # 0.1.150
+cat("ebverse",as.character(packageVersion("ebverse")),"\n")
 cat("ebverse, full data:\n")
 t0 <- proc.time()
 dat <- prepare_mlm_full_data(X,y,standardize = FALSE)
