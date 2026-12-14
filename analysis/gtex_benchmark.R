@@ -22,16 +22,18 @@ library(susieR)
 packageVersion("susieR") # 2.0.0
 
 # susieR::susie
+cat("susieR::susie():\n")
 t0 <- proc.time()
 fit_susie <- susie(X,y,L = 2,standardize = FALSE,
                    estimate_residual_variance = TRUE,
                    estimate_prior_variance = TRUE,
                    max_iter = 10,tol = 1e-8,
-                   min_abs_cor = 0,verbose = TRUE)
+                   min_abs_cor = 0,verbose = FALSE)
 t1 <- proc.time()
 print(t1 - t0)
 
 # susieR::susie_rss
+cat("susieR::susie_rss():\n")
 t0 <- proc.time()
 suppressMessages(fit_susie_rss <- 
   susieR::susie_rss(bhat = ss$bhat,shat = ss$sehat,
@@ -39,13 +41,14 @@ suppressMessages(fit_susie_rss <-
                     estimate_residual_variance = TRUE,
                     estimate_prior_variance = TRUE,
                     max_iter = 10,min_abs_cor = 0,
-                    verbose = TRUE))
+                    verbose = FALSE))
 t1 <- proc.time()
 print(t1 - t0)
 
-# ebverse, full data
+# ebverse, sample-level ("full") data
 library(ebverse)
 packageVersion("ebverse") # 0.1.150
+cat("ebverse, full data:\n")
 t0 <- proc.time()
 dat <- prepare_mlm_full_data(X,y,standardize = FALSE)
 fit_susie_eb <- init_susie_model(snps,L = 2,
@@ -57,6 +60,7 @@ t1 <- proc.time()
 print(t1 - t0)
 
 # ebverse, summary data
+cat("ebverse, summary data:\n")
 bhat  <- setNames(ss$bhat,rownames(ss))
 sehat <- setNames(ss$sehat,rownames(ss))
 t0 <- proc.time()
