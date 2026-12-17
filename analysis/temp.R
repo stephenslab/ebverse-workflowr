@@ -48,3 +48,10 @@ snps <- colnames(X)
 init_ser_model(snps) |> 
   fit_ser_model(dat_ser) ->
   fit_ser 
+
+# ---------------------------------------------------------------------
+
+fit_susie_eb <- init_susie_model(snps,L = 4,
+                                 control = list(paramtol = 0.001))
+fit_susie_eb <- fit_susie_model(fit_susie_eb,dat)
+res <- summary(fit_susie_eb,min_lbf = 0)
