@@ -3,15 +3,20 @@
 library(glmnet)
 # library(ebverse)
 devtools::load_all("~/git/ebverse")
+set.seed(1)
 
-# Load the data.
-load(file.path(system.file(package = "ebverse"),"datasets/jsm_data.RData"))
-y <- 2*y
-n <- nrow(X)
-J <- ncol(X)
+# Simulate a data set.
+n  <- 1000
+J  <- 40
+X  <- matrix(rnorm(n*J),n,J)
+b0 <- -1
+b  <- rnorm(J)
+e  <- rnorm(n,sd = 1)
+y  <- drop(b0 + X %*% b + e)
+b_true <- b
 rownames(X) <- paste0("s",1:n)
 colnames(X) <- paste0("rs",1:J)
-names(y) <- paste0("s",1:n)
+names(y)    <- paste0("s",1:n)
 
 # Compute the summary statistics.
 ss <- data.frame(bhat = rep(0,J),
@@ -32,3 +37,6 @@ b <- coef(fit_glmnet)[-1]
 plot(b_true,b,pch = 20,xlim = c(-1.1,1.1),ylim = c(-1.1,1.1),
      xlab = "true",ylab = "glmnet")
 abline(a = 0,b = 1,lty = "dotted",col = "magenta")
+
+# Fit a ridge regression model using ebverse.
+# TO DO.
