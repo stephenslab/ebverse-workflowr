@@ -17,6 +17,7 @@ b_true <- b
 rownames(X) <- paste0("s",1:n)
 colnames(X) <- paste0("rs",1:J)
 names(y)    <- paste0("s",1:n)
+snps        <- colnames(X)
 
 # Compute the summary statistics.
 ss <- data.frame(bhat = rep(0,J),
@@ -31,12 +32,14 @@ for (j in 1:J) {
 R <- cor(X)
 
 # Fit a ridge regression model using glmnet.
-fit_glmnet <- glmnet(X,y,standardize = FALSE,maxiter = 100,
-                     alpha = 0,lambda = 0.01)
+fit_glmnet <- glmnet(X,y,standardize = FALSE,maxiter = 100,alpha = 0,
+                     lambda = 0.01)
 b <- coef(fit_glmnet)[-1]
 plot(b_true,b,pch = 20,xlim = c(-1.1,1.1),ylim = c(-1.1,1.1),
      xlab = "true",ylab = "glmnet")
 abline(a = 0,b = 1,lty = "dotted",col = "magenta")
 
-# Fit a ridge regression model using ebverse.
-# TO DO.
+# Fit a ridge regression model using the ebverse.
+dat    <- prepare_mlm_full_data(X,y,standardize = FALSE)
+fit_eb <- init_ridge_model(snps,shrinkage_level = 0.01)
+fit_eb <- fit_ridge_model(fit_eb,dat)
